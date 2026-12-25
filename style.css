@@ -9,3 +9,33 @@ dialog{width:min(90vw,1000px);max-height:94vh;border:1px solid var(--line);paddi
 @media(max-width:740px){html{scroll-padding-top:100px}.sidebar{position:sticky;top:0;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:13px 18px;gap:13px}.identity{display:flex;align-items:baseline;gap:12px}.name{font-size:29px;letter-spacing:-1.5px}.name span{display:inline;margin-left:5px}.subtitle{margin:0;font-size:10px}.sidebar nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav-link{font-size:9px;letter-spacing:.07em}.nav-link.active:before{display:none}.nav-link.active{text-decoration:underline;text-underline-offset:5px}.sidebar-end{display:none}main{margin-left:0;padding:0 20px}.intro{grid-template-columns:1fr;padding:40px 0;gap:35px}.featured{justify-self:center;max-width:420px}.gallery{gap:28px 14px}.art-title{font-size:14px}.art-meta{font-size:11px}.section{padding:35px 0 48px}.about-grid{grid-template-columns:1fr;gap:22px}.section-heading{margin-bottom:24px}.large-art .artwork-visual{max-height:53vh}}
 @media(max-width:400px){.gallery{grid-template-columns:1fr}.sidebar nav{gap:9px}.nav-link{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Natural artwork proportions */
+.gallery .artwork-visual {
+    aspect-ratio: auto;
+    background: transparent;
+    border: none;
+}
+
+.gallery .artwork-visual img.loaded {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+.gallery .placeholder[hidden] {
+    display: none;
+}
+
+.gallery .art-caption {
+    text-align: center;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 60px 40px;
+}
