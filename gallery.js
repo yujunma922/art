@@ -78,9 +78,9 @@ dialog.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") { event.preventDefault(); renderDetail(current + 1); }
 });
 if (works.length) {
-  const featured = Math.max(0, works.findIndex(w => w.id === config.featuredId));
-  $("featured").append(card(works[featured], featured, true));
-  works.forEach((work, index) => $("gallery").append(card(work, index)));
+    works.forEach((work, index) =>
+        $("gallery").append(card(work, index))
+    );
 }
 $("work-count").textContent = works.length + (works.length === 1 ? " painting" : " paintings");
 const year = new Date().getFullYear();
