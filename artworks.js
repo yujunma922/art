@@ -1,6 +1,6 @@
 window.portfolio = {
-  instagram: "",
-  email: "",
+  instagram: "https://www.instagram.com/yujun.paints?evlk=NTc4MTIwNjQ2YQ==",
+  email: "monicama922@gmail.com",
   featuredId: "01",
 
   artworks: [
