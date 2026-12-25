@@ -39,3 +39,39 @@ dialog{width:min(90vw,1000px);max-height:94vh;border:1px solid var(--line);paddi
     margin: 0 auto;
     gap: 60px 40px;
 }
+
+/* Elegant artwork reveal animation */
+.art-card.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease,
+                transform 0.9s ease;
+}
+
+.art-card.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle artwork hover effect */
+.art-button img {
+    transition: opacity 0.35s ease,
+                transform 0.6s ease;
+}
+
+.art-button:hover img.loaded {
+    transform: scale(1.025);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .art-card.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .art-button:hover img.loaded {
+        transform: none;
+    }
+}
