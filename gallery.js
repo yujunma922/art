@@ -113,3 +113,27 @@ function updateNav() {
 window.addEventListener("scroll", updateNav, {passive:true});
 window.addEventListener("resize", updateNav);
 updateNav();
+
+// Reveal paintings as visitors scroll
+if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
+
+    document.querySelectorAll("#gallery .art-card")
+        .forEach((card) => {
+            card.classList.add("reveal");
+            revealObserver.observe(card);
+        });
+}
